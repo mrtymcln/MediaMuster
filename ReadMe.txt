@@ -68,7 +68,7 @@ If they are getting crowded, open the 'Rebalance' tool and select a volume.
 The plan covers all eligible MXFs scanned on that volume, even if you've
 filtered the table to one bin. Rebalance tries to keep a clip's relatives
 together and keeps each workstation's numbered folders separate. Check
-the proposed moves before you confirm.
+the proposed moves before you commit.
 
 ACKNOWLEDGEMENTS
 A big shout to Matthew Skiles, who designed the gorgeous app icon.
@@ -76,24 +76,23 @@ Beta testing completed by Jack Brown, Ben Gold, Hamada Hanoura,
 Nathan Katsikaros, John Lynn, Sandro Mazzanti, Harry B. Miller III,
 Jean-Denis Rouette, and Nacho Santana.
 
-MediaMuster uses Qt 6.5.3 from The Qt Company and its contributors.
+MediaMuster uses Qt 6.5 from The Qt Company and its contributors.
 The bundled Qt libraries are available under the GNU Lesser General Public
 License, version 3.
 https://download.qt.io/archive/qt/6.5/6.5.3/single/
 https://doc.qt.io/qt-6.5/licenses-used-in-qt.html
 
-MediaMuster is a closed-source app with its own readers for Avid bins and
-media databases.
+MediaMuster and its parsers were developed by examination of files,
+with some help from published specifications.
 
 Avid and Media Composer are trademarks of Avid Technology, Inc.
 Other trademarks belong to their respective owners.
-These names identify the products MediaMuster works with. Their use does
+These names identify the systems MediaMuster works with. Their use does
 not imply that their owners endorse or are affiliated with MediaMuster.
 
 MediaMuster © 2026 Marty McLean. All rights reserved.
 You may use MediaMuster for any purpose, including commercial work.
 Third-party components are covered by their respective licences.
-
 MediaMuster is supplied as-is. To the extent permitted by law, the author
 disclaims all warranties and accepts no liability for loss or damage
 arising from its use. You retain all rights and remedies that the law
