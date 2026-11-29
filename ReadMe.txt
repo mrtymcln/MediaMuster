@@ -14,70 +14,89 @@ double-click MediaMuster.exe.
 Keep all files together for the app to function correctly.
 
 SCANNING A MEDIA DRIVE
-1. Select a media drive from the Volumes list. To add a location manually,
-   choose 'Add Folder or Volume' from the File menu.
-2. Click 'Scan Selected' to list the media files on that drive.
-3. Scan multiple drives in one go. Each new scan replaces the last one.
+Select one or more drives from the Volumes list and click 'Scan Selected'.
+If a drive is not recognised, choose 'Refresh Volumes' or 'Add Folder or Volume'
+from the File menu. Each scan replaces the last one.
 
-FIND THE MEDIA FOR A BIN
-Click 'Filter by Bin', then '+' and choose your .avb file. Once the bin
-loads, click 'Done'. The table now shows the files from your scan that
-match the bin. If you see 'Results may be incomplete', check the Console
-for details before you use the list for a handover.
+Each row in the table represents a physical file on disk.
 
-COPY A BIN'S MEDIA TO ANOTHER DRIVE
-1. In the table, select the files you want to take with you. To grab every
-   row in the filtered list, click a row and press Command+A on Mac or
-   Ctrl+A on Windows.
-2. Click 'Manage Media', choose 'Copy', then pick a destination.
-   The preview will show where each media file will land.
-3. If a conflict is detected, choose 'Skip' or 'Keep Both'.
-4. When you're happy, click the 'Copy' button.
+Use the Projects list, the Video or Audio tabs, and the Search box to
+narrow things down. For example, selecting the 'Summer Sizzle Reel' project
+and the 'Audio' tab will only show audio files from the Summer Sizzle Reel
+in the table. The status bar tells you how many files are in view and how much
+storage they take up.
 
-MOVE OR DELETE FILES
-If you're clearing a drive and want the files somewhere else, choose
-'Move' in 'Manage Media'. Check the destination in the preview before you
-click 'Move'. When it finishes, the Console tells you how many files
-moved and whether any were skipped.
+FILTER BY BIN
+Looking for the media to send with a bin? Open the 'Filter by Bin' tool.
+When you load an Avid Bin file, the app automatically intersects the bin(s)
+for you. Click 'Done' to see the files that match the bin(s) you loaded.
 
-To delete files, select their rows, open 'Manage Media' and choose
-'Delete'. Check the filenames in the preview before you click 'Delete'.
-On a local drive, files go to the Trash or Recycle Bin. If the system
-bin refuses them, MediaMuster can offer to keep them in its own trash
-folder. On a network drive, look for the _MediaMuster_Trash folder. The
-files still take up space there.
+To work with several bins, tick the bins you want for each step, then
+choose an operation. 'Intersect' shows matching files in the current table.
+'Subtract' hides matches from the current table.
+'Add' brings matches into the table, even if they were previously hidden.
+For example, to skip media you've already sent, start with today's bin, then
+tick only yesterday's bin and click 'Subtract'.
 
-If a job gets interrupted, reconnect the drives. In the File menu, choose
-'Unfinished Business', select the job and click 'Resume' to carry on.
+MANAGE MEDIA
+Select the files you want to work with. Open the 'Manage Media' tool, and
+choose an operation. You are given a preview before committing.
 
-SAVE A FILE LIST
-Want to send the next editor a list of what's on the shuttle? Filter the
-table to the files you want and click 'Export CSV'. If you've selected
-rows, choose 'Selected' for just those files or 'All' for everything
-currently visible. Pick a name and save the CSV.
+Copy or Move
+Choose 'Copy' to send media to another drive, and keep the originals.
+Choose 'Move' when you want the files to live at the new location.
+Pick a destination and preview the file paths. If there is a conflict, you
+are asked how to proceed:
+'Skip' leaves the file alone. 'Keep Both' gives the incoming file a new name.
+When you're happy, click 'Copy' or 'Move'.
 
-ACKNOWLEDGEMENTS AND LICENCES
-Matthew Skiles designed the app icon. Bella the Kelpie gets the assistant
-editor credit.
+Delete
+Choose 'Delete' and check the filenames in the preview before you commit.
+On a local drive, files go to your system bin. If the system bin is
+unavailable (or you're on a network drive), MediaMuster can ask if you'd
+like to move it safely to its own Trash folder.
 
-Special thanks to Jack Brown, Ben Gold, Hamada Hanoura, Nathan Katsikaros,
-John Lynn, Sandro Mazzanti, Harry B. Miller III, Jean-Denis Rouette and
-Nacho Santana.
+Unfinished Business
+If a job is interrupted, MediaMuster keeps a journal of operations.
+Choose 'Unfinished Business' from the File menu, and 'Resume' the selected job.
+In the event of a crash, you are automatically prompted on next launch.
 
-Thanks to Philip de Nier and the BBC for their work on libMXF. Thanks
-also to Mark Reid, whose pyavb helped me make sense of Avid bin files.
-The Licences folder includes the BBC's BSD notice and pyavb's MIT licence.
+REBALANCE
 
-MediaMuster uses Qt 6.5.3 from The Qt Company and its contributors. The
-bundled Qt libraries are available under the GNU Lesser General Public
-License, version 3. You'll find the LGPL and its accompanying GPL in the
-Licences folder. Qt's source and third-party notices are available here.
+Avid recommends keeping MXF folders at 5,000 files or fewer.
+If they are getting crowded, open the 'Rebalance' tool and select a volume.
+The plan covers all eligible MXFs scanned on that volume, even if you've
+filtered the table to one bin. Rebalance tries to keep a clip's relatives
+together and keeps each workstation's numbered folders separate. Check
+the proposed moves before you confirm.
+
+ACKNOWLEDGEMENTS
+A big shout to Matthew Skiles, who designed the gorgeous app icon.
+Beta testing completed by Jack Brown, Ben Gold, Hamada Hanoura,
+Nathan Katsikaros, John Lynn, Sandro Mazzanti, Harry B. Miller III,
+Jean-Denis Rouette, and Nacho Santana.
+
+MediaMuster uses Qt 6.5.3 from The Qt Company and its contributors.
+The bundled Qt libraries are available under the GNU Lesser General Public
+License, version 3.
 https://download.qt.io/archive/qt/6.5/6.5.3/single/
 https://doc.qt.io/qt-6.5/licenses-used-in-qt.html
 
-The Windows download also includes the Microsoft Visual C++ runtime.
-https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
+MediaMuster is a closed-source app with its own readers for Avid bins and
+media databases.
+
+Avid and Media Composer are trademarks of Avid Technology, Inc.
+Other trademarks belong to their respective owners.
+These names identify the products MediaMuster works with. Their use does
+not imply that their owners endorse or are affiliated with MediaMuster.
 
 MediaMuster © 2026 Marty McLean. All rights reserved.
+You may use MediaMuster for any purpose, including commercial work.
+Third-party components are covered by their respective licences.
+
+MediaMuster is supplied as-is. To the extent permitted by law, the author
+disclaims all warranties and accepts no liability for loss or damage
+arising from its use. You retain all rights and remedies that the law
+guarantees you.
 
 https://martymclean.com/mediamuster
