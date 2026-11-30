@@ -20,8 +20,6 @@ struct VolumeInfo
 	bool hasAvidMedia = false;
 };
 
-// MARK: - VolumeManager
-
 /// Detect mounted volumes and known Avid locations on request.
 /// The macOS /Volumes fallback includes mounts missing from QStorageInfo.
 class VolumeDetector : public QObject

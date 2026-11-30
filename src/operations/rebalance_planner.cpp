@@ -444,7 +444,7 @@ RebalancePlan RebalancePlanner::computePlan(const QString &mxfRootPath, const QS
 		}
 	}
 
-	// MARK: Tally per-folder filesIn / filesOut / bytesIn / bytesOut
+	// MARK: Tally file moves per folder
 
 	// Folder indices stay valid if the vector reallocates.
 	QHash<NumberedMxfFolder, int> stateByFid;
@@ -457,17 +457,9 @@ RebalancePlan RebalancePlanner::computePlan(const QString &mxfRootPath, const QS
 	for (const auto &op : plan.ops)
 	{
 		if (auto srcFid = srcFolderOf(op.srcPath); srcFid && stateByFid.contains(*srcFid))
-		{
-			const int idx = stateByFid.value(*srcFid);
-			plan.folders[idx].filesOut += 1;
-			plan.folders[idx].bytesOut += op.sizeBytes;
-		}
+			++plan.folders[stateByFid.value(*srcFid)].filesOut;
 		if (stateByFid.contains(op.dest))
-		{
-			const int idx = stateByFid.value(op.dest);
-			plan.folders[idx].filesIn += 1;
-			plan.folders[idx].bytesIn += op.sizeBytes;
-		}
+			++plan.folders[stateByFid.value(op.dest)].filesIn;
 	}
 
 	return plan;

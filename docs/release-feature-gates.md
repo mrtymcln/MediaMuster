@@ -2,13 +2,10 @@
 
 ## v1 media scope
 
-The supported workflow families are Avid-managed MXF OP-Atom and OMF media.
-MXF OP-Atom is available by default; `FeatureFlags::kOmfScan` controls OMF
-availability. It is currently `true`, alongside the Precomputes, Undo and Debug
-menu flags; release builds can select each independently. Enabling OMF does not
-depend on the version of Media Composer that created the files. The OMF gate controls product availability;
-the enabled feature is held to the same v1 correctness and testing requirements
-as the public MXF workflow.
+Every build supports Avid-managed MXF OP-Atom. Builds with
+`FeatureFlags::kOmfScan` enabled also support managed OMF, regardless of the
+Media Composer version that created the files. OMF has the same v1 correctness
+and testing requirements as MXF.
 
 Media Composer's OP1a workflow under `Avid MediaFiles/UME` is deferred. These
 trees are excluded from volume scans and explicitly added paths, including
@@ -105,7 +102,7 @@ Bella's active MDB/OMF baseline is legacy OMF 1/Bento 1.0; OMF 2 and Bento 2
 are unsupported.
 
 [`src/feature_flags.h`](../src/feature_flags.h) contains the independent compile-time
-switches and their current values. Rebuild after changing a value.
+switches and their current values.
 
 | Flag | Enabled behavior | Disabled behavior |
 | --- | --- | --- |
@@ -134,4 +131,3 @@ version number, Git tag, or CI setting changes them. They are also independent
 of the compiler's Debug/Release configuration.
 
 The operation UI tests check startup configuration against these constants.
-Rebuild after changing flags.

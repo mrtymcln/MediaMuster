@@ -41,8 +41,6 @@ struct FolderState
 	qint64 bytes = 0;
 	int filesIn = 0;
 	int filesOut = 0;
-	qint64 bytesIn = 0;
-	qint64 bytesOut = 0;
 	bool isNew = false;
 	bool inScope = true;
 };

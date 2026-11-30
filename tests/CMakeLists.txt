@@ -33,7 +33,7 @@ set(_file_verification_sources
 )
 set(_avb_bin_loader_sources
     "${_app_source_dir}/avb/avb_bin_loader.cpp"
-    "${_app_source_dir}/support/diagnostics.cpp"
+    "${_app_source_dir}/avb/avb_references.cpp"
     ${_bin_reader_sources}
 )
 
@@ -87,7 +87,7 @@ mediamuster_add_test(tst_bella_audio media "${_scanner_source_dir}/wave_aiff_par
 mediamuster_add_test(tst_bella_scanner media ${_bella_sources})
 
 mediamuster_add_test(tst_avb_reader media ${_bin_reader_sources})
-mediamuster_add_test(tst_avb_references media ${_bin_reader_sources})
+mediamuster_add_test(tst_avb_references media ${_bin_reader_sources} "${_app_source_dir}/avb/avb_references.cpp")
 
 mediamuster_add_test(tst_compression_names media ${_compression_name_sources})
 

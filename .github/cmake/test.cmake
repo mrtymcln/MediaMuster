@@ -1,9 +1,8 @@
 cmake_minimum_required(VERSION 3.31)
 
 # Run from the repository root, after building the Release test targets.
-find_program(ctest_command NAMES ctest REQUIRED)
 execute_process(
-    COMMAND "${ctest_command}" --test-dir build -C Release --parallel 1 --output-on-failure --no-tests=error
+    COMMAND "${CMAKE_CTEST_COMMAND}" --test-dir build -C Release --parallel 1 --output-on-failure --no-tests=error
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
     RESULT_VARIABLE test_status
 )

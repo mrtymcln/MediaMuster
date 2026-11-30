@@ -80,13 +80,10 @@ Operation-time reader failures are reported through `operations`.
 These outputs add no `console/` or `mediamuster.` prefix. The category identifies a message's source;
 its severity is separate.
 
-The default build enables OMF support, precompute details and filtering, and
-file-operation Undo. Each has a compile-time flag in `src/feature_flags.h`.
-Change the corresponding flag and rebuild to change its availability. Rendered
-media remains in ordinary scan results when precompute details and filtering
-are disabled.
-
-See [release feature gates](release-feature-gates.md) for the effect of each flag.
+OMF scanning, precompute details and filtering, and file-operation Undo are
+build options. See the [release feature gates](release-feature-gates.md#build-flags)
+for their effects and [`src/feature_flags.h`](../src/feature_flags.h) for the
+current settings.
 
 The media table and headers inherit the standard Qt font styling. The Console
 uses a monospaced font.

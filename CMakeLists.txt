@@ -96,13 +96,13 @@ set(_bin_reader_sources
     "${_app_source_dir}/avb/avb_objects_p.cpp"
     "${_app_source_dir}/avb/avb_components_p.cpp"
     "${_app_source_dir}/avb/avb_descriptors_p.cpp"
-    "${_app_source_dir}/avb/avb_references.cpp"
 )
 
 # The app and tst_operation_ui both compile these sources.
 set(_app_sources
     ${_bella_sources}
     ${_bin_reader_sources}
+    "${_app_source_dir}/avb/avb_references.cpp"
     "${_app_source_dir}/ui/main_window.cpp"
     "${_app_source_dir}/ui/file_operation_controller.cpp"
     "${_app_source_dir}/ui/dialogs/unfinished_business_dialog.cpp"

@@ -100,8 +100,6 @@ struct MediaScanStamp
 	QString masterMobId;
 };
 
-// MARK: - OpHeaderIdentity
-
 /// Captured header identities to recheck independently of the selected MasterMobId.
 /// Bella supplies its qualified FileMobId; saved jobs can also require header master IDs.
 /// Database-only master associations are not requirements imposed on the header.
@@ -111,8 +109,6 @@ struct OperationHeaderIdentity
 	QStringList masterMobIds;
 	QString unavailableReason; ///< A changed or contradictory header cannot authorize an operation.
 };
-
-// MARK: - OpScanReceipt
 
 /// The scan's safety conclusions and captured identities required for operations.
 /// Owns no evidence, parsed source or scan session.

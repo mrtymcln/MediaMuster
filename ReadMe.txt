@@ -52,9 +52,10 @@ When you're happy, click 'Copy' or 'Move'.
 
 Delete
 Choose 'Delete' and check the filenames in the preview before you commit.
-On a local drive, files go to your system bin. If the system bin is
-unavailable (or you're on a network drive), MediaMuster can ask if you'd
-like to move it safely to its own Trash folder.
+On a local drive, MediaMuster tries the system bin first. If the bin refuses
+a file and the original is unchanged, the app asks before moving it to
+_MediaMuster_Trash. On a network drive, files go directly to
+_MediaMuster_Trash beside the Avid media folder.
 
 Unfinished Business
 If a job is interrupted, MediaMuster keeps a journal of operations.
