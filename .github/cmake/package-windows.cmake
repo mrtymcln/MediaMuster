@@ -9,9 +9,14 @@ set(_build_dir "${CMAKE_CURRENT_BINARY_DIR}/build")
 set(_dist_dir "${_build_dir}/dist")
 set(_package_dir "${_build_dir}/MediaMuster-$ENV{APP_VERSION}-Win")
 file(MAKE_DIRECTORY "${_dist_dir}")
+# A failed packaging run may have left the former notices folder in staging.
+file(REMOVE_RECURSE "${_dist_dir}/Licences")
 file(COPY "${_build_dir}/Release/MediaMuster.exe" DESTINATION "${_dist_dir}")
-file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/ReadMe.txt" "${CMAKE_CURRENT_SOURCE_DIR}/Licences"
-    DESTINATION "${_dist_dir}")
+execute_process(
+    COMMAND "${CMAKE_COMMAND}" -E cat "${CMAKE_CURRENT_SOURCE_DIR}/ReadMe.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/res/third-party-notices.txt"
+    OUTPUT_FILE "${_dist_dir}/ReadMe.txt"
+    COMMAND_ERROR_IS_FATAL ANY)
 
 find_program(_windeployqt NAMES windeployqt HINTS "$ENV{QT_ROOT_DIR}/bin" REQUIRED)
 execute_process(

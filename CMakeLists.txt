@@ -196,6 +196,7 @@ if(APPLE)
     target_link_libraries(MediaMuster PRIVATE "-framework AppKit")
 elseif(WIN32)
     target_link_libraries(MediaMuster PRIVATE secur32)
+    include(.github/cmake/windows-installer.cmake)
 endif()
 
 if(MEDIAMUSTER_BUILD_TESTS)

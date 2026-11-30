@@ -9,9 +9,10 @@ Drag and drop MediaMuster.app into your Applications folder.
 Eject the disk image, then launch MediaMuster.app from Applications.
 
 INSTALL ON WINDOWS
-Right-click the ZIP and choose 'Extract All'. Open the extracted folder and
-double-click MediaMuster.exe.
-Keep all files together for the app to function correctly.
+Installer: Open the MSI, follow the setup prompts, then launch MediaMuster
+from the Start menu.
+Portable: Right-click the ZIP and choose 'Extract All'. Open the extracted
+folder and double-click MediaMuster.exe. Keep all extracted files together.
 
 SCANNING A MEDIA DRIVE
 Select one or more drives from the Volumes list and click 'Scan Selected'.

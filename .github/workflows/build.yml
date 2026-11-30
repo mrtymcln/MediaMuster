@@ -109,6 +109,15 @@ jobs:
         if: runner.os == 'Windows'
         run: cmake -P .github/cmake/package-windows.cmake
 
+      - name: Build Windows installer
+        if: runner.os == 'Windows'
+        working-directory: build
+        run: cpack -C Release
+
+      - name: Check Windows installer
+        if: runner.os == 'Windows'
+        run: cmake -P .github/cmake/test-windows-installer.cmake
+
       - name: Upload macOS artefact
         if: runner.os == 'macOS' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
@@ -123,6 +132,14 @@ jobs:
         with:
           name: MediaMuster-${{ env.APP_VERSION }}-Win
           path: build/MediaMuster-${{ env.APP_VERSION }}-Win
+          if-no-files-found: error
+
+      - name: Upload Windows installer
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7
+        with:
+          name: MediaMuster-${{ env.APP_VERSION }}-Win-Installer
+          path: build/MediaMuster-${{ env.APP_VERSION }}-Win.msi
           if-no-files-found: error
 
   release:
@@ -151,5 +168,6 @@ jobs:
           files: |
             release-assets/MediaMuster-*-Mac/*.dmg
             release-assets/MediaMuster-*-Win.zip
+            release-assets/MediaMuster-*-Win-Installer/*.msi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

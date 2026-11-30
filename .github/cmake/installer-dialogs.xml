@@ -1,0 +1,9 @@
+<CPackWiXPatch>
+  <CPackWiXFragment Id="#PRODUCT">
+    <UI>
+      <!-- Offer the install location directly. MediaMuster ships its notices in ReadMe.txt. -->
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="10">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10">1</Publish>
+    </UI>
+  </CPackWiXFragment>
+</CPackWiXPatch>
