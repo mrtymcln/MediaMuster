@@ -1,6 +1,7 @@
 include(FetchContent)
 
 if(APPLE)
+    set(SPARKLE_PUBLIC "gKFcEsc2XMwpbwOFDIaAETmtiE2Ue6olDGy9yRrc21Y=")
     # Sparkle 2.10 raises its deployment target to macOS 12.
     FetchContent_Declare(sparkle
         URL https://github.com/sparkle-project/Sparkle/releases/download/2.9.6/Sparkle-2.9.6.tar.xz

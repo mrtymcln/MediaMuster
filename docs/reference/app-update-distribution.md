@@ -18,9 +18,9 @@ V1 reads `https://cdn.martymclean.com/MediaMuster-appcast-Win.xml`. V2 reads `ht
 
 ## Signing key and CI setup
 
-The Mac app's Ed25519 public key is embedded in its Info.plist. Its private key is stored in the development Mac's login Keychain under the account `com.McLean.MediaMuster` and service `https://sparkle-project.org`. The Keychain item is named **Private key for signing Sparkle updates**. The Apple Developer ID identity used to sign the app and DMG has its own credentials.
+The Mac build reads the Ed25519 public key from `SPARKLE_PUBLIC` in `cmake/updater.cmake` and embeds it in the app’s Info.plist under Sparkle’s required name, `SUPublicEDKey`. Its private key is stored in the development Mac's login Keychain under the account `com.McLean.MediaMuster` and service `https://sparkle-project.org`. The Keychain item is named **Private key for signing Sparkle updates**. The Apple Developer ID identity used to sign the app and DMG has its own credentials.
 
-For the first tagged build, set the repository Actions secret `SPARKLE_PRIVATE_KEY` to the base64 password value of this Keychain item. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**. The macOS build job passes the value to Sparkle on standard input when building a release tag. Keep a recoverable backup of both the Sparkle key and the Developer ID identity. Sparkle's pinned `bin/generate_keys` supports export and restore with `--account com.McLean.MediaMuster` and `-x` or `-f`. An exported key file contains the private key and belongs in encrypted storage. [Sparkle key management](https://sparkle-project.org/documentation/)
+For the first tagged build, set the repository Actions secret `SPARKLE_PRIVATE` to the base64 password value of this Keychain item. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**. The macOS build job passes the value to Sparkle on standard input when building a release tag. Keep a recoverable backup of both the Sparkle key and the Developer ID identity. Sparkle's pinned `bin/generate_keys` supports export and restore with `--account com.McLean.MediaMuster` and `-x` or `-f`. An exported key file contains the private key and belongs in encrypted storage. [Sparkle key management](https://sparkle-project.org/documentation/)
 
 ## Publishing a release
 

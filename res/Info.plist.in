@@ -25,7 +25,7 @@
 	<key>SUFeedURL</key>
 	<string>${MEDIAMUSTER_UPDATE_BASE_URL}/${MEDIAMUSTER_APPCAST_PREFIX}-Mac.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>gKFcEsc2XMwpbwOFDIaAETmtiE2Ue6olDGy9yRrc21Y=</string>
+	<string>${SPARKLE_PUBLIC}</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>

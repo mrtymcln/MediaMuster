@@ -112,7 +112,7 @@ jobs:
       - name: Generate update feeds from the stapled DMG
         if: runner.os == 'macOS' && github.ref_type == 'tag'
         env:
-          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          SPARKLE_PRIVATE: ${{ secrets.SPARKLE_PRIVATE }}
         run: cmake --build build --target update_feeds
 
       - name: Upload update feeds for manual publishing

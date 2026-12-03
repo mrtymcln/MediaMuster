@@ -24,9 +24,9 @@ def render_release_notes(version):
 
 
 def main(generator, version, base_url, feed_prefix):
-    private_key = os.environ.pop("SPARKLE_PRIVATE_KEY", "").strip()
+    private_key = os.environ.pop("SPARKLE_PRIVATE", "").strip()
     if not private_key:
-        sys.exit("Set the SPARKLE_PRIVATE_KEY Actions secret to sign update archives")
+        sys.exit("Set SPARKLE_PRIVATE as a GitHub Actions repository secret or a local environment variable to sign update archives.")
 
     dmg = Path(f"MediaMuster-{version}-Mac.dmg").resolve(strict=True)
     download_prefix = f"{base_url.rstrip('/')}/"

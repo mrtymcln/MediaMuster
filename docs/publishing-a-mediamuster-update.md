@@ -41,7 +41,7 @@ When v2 goes on sale, you can add a purchase link to the Markdown notes for a v1
 
 ## Once, before your first release with updates
 
-GitHub needs a private key so Sparkle can verify that an update came from you. In your GitHub project, open **Settings → Secrets and variables → Actions**. If `SPARKLE_PRIVATE_KEY` is listed, go straight to step 1. If it’s missing, follow the instructions to add it from your Mac’s Keychain. [Signing key setup](reference/app-update-distribution.md#signing-key-and-ci-setup)
+GitHub uses your private signing key to sign Mac updates. In your GitHub project, open **Settings → Secrets and variables → Actions**. If `SPARKLE_PRIVATE` is listed, go straight to step 1. If it’s missing, add it from your Mac’s Keychain. The matching public key, `SPARKLE_PUBLIC`, is already in the project and ships with the Mac app so it can check each update. [Signing key setup](reference/app-update-distribution.md#signing-key-and-ci-setup)
 
 ## Each time you release a version
 
