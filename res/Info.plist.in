@@ -22,6 +22,10 @@
 	<string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>${CMAKE_OSX_DEPLOYMENT_TARGET}</string>
+	<key>SUFeedURL</key>
+	<string>${MEDIAMUSTER_UPDATE_BASE_URL}/${MEDIAMUSTER_APPCAST_PREFIX}-Mac.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>gKFcEsc2XMwpbwOFDIaAETmtiE2Ue6olDGy9yRrc21Y=</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>

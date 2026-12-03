@@ -72,7 +72,7 @@ namespace
 		return file.open(QIODevice::WriteOnly) && file.write(data) == data.size();
 	}
 	MediaFileRecord authoredScanRow(const QString &path, int index,
-							  MediaFileRecord::DbStatus databaseStatus = MediaFileRecord::DbStatus::NoDatabase)
+									MediaFileRecord::DbStatus databaseStatus = MediaFileRecord::DbStatus::NoDatabase)
 	{
 		MediaFileRecord file;
 		file.kelpieId = index + 1;
@@ -254,6 +254,7 @@ class TestOperationUi : public QObject
 {
 	Q_OBJECT
 private slots:
+	void update_restart_waits_for_work_and_user_decisions();
 	void scan_start_clears_prepared_rows_after_source_release();
 	void csv_export_completes_before_return_data();
 	void csv_export_completes_before_return();
@@ -352,6 +353,31 @@ private:
 };
 
 // MARK: - Scan and CSV handoff
+
+void TestOperationUi::update_restart_waits_for_work_and_user_decisions()
+{
+	MainWindow window(nullptr, MainWindow::StartupMode::UiOnly);
+	QVERIFY(window.canRestartForUpdate());
+	using Activity = FileOperationController::Activity;
+	for (auto busy : {Activity::Scanning, Activity::Recovering, Activity::FileOperation, Activity::RebalanceDialog})
+	{
+		window.m_operations->setActivity(busy);
+		QVERIFY(!window.canRestartForUpdate());
+	}
+	window.m_operations->setActivity(Activity::Idle);
+	window.m_operations->m_operationGateActive = true;
+	QVERIFY(!window.canRestartForUpdate());
+	window.m_operations->m_operationGateActive = false;
+	window.m_exportInProgress = true;
+	QVERIFY(!window.canRestartForUpdate());
+	window.m_exportInProgress = false;
+
+	QDialog decision(&window);
+	decision.open();
+	QVERIFY(!window.canRestartForUpdate());
+	decision.reject();
+	QVERIFY(window.canRestartForUpdate());
+}
 
 void TestOperationUi::scan_start_clears_prepared_rows_after_source_release()
 {

@@ -68,6 +68,12 @@ set(signArgs --force --options runtime --timestamp --sign "${identity}")
 runChecked("Qt deployment failed" macdeployqt "${app}")
 
 # Sign nested components before the app.
+set(sparkle "${frameworks}/Sparkle.framework/Versions/B")
+runChecked("Sparkle downloader signing failed" codesign ${signArgs}
+    --preserve-metadata=entitlements "${sparkle}/XPCServices/Downloader.xpc")
+foreach(helper XPCServices/Installer.xpc Autoupdate Updater.app)
+    runChecked("Sparkle helper signing failed" codesign ${signArgs} "${sparkle}/${helper}")
+endforeach()
 file(GLOB frameworkBundles "${frameworks}/*.framework")
 foreach(component IN LISTS frameworkBundles)
     runChecked("Framework signing failed" codesign ${signArgs} "${component}")

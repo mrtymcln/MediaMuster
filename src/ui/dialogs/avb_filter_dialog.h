@@ -51,6 +51,7 @@ public:
 
 	/// Clear the chain while keeping loaded bins.
 	void clearFilterSteps();
+	bool hasLoadingBins() const;
 
 signals:
 
@@ -107,7 +108,6 @@ private:
 	void completeBinLoad(quint64 id, const AvbBin &bin);
 	void removeBinRow(int row);
 	void reportLoadFailure(const AvbBin &bin);
-	bool hasLoadingBins() const;
 	void rebuildChainList();
 	void publishFilter();
 	void applyOperation(Operation op);

@@ -1,5 +1,6 @@
 #include "support/diagnostics.h"
 #include "ui/main_window.h"
+#include "updates/app_updater.h"
 #include "version.h"
 #include <QApplication>
 #include <QIcon>
@@ -27,5 +28,6 @@ int main(int argc, char *argv[])
 
 	MainWindow window;
 	window.show();
+	AppUpdater updater(window);
 	return app.exec();
 }

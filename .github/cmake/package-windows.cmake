@@ -11,10 +11,11 @@ set(_package_dir "${_build_dir}/MediaMuster-$ENV{APP_VERSION}-Win")
 file(MAKE_DIRECTORY "${_dist_dir}")
 # A failed packaging run may have left the former notices folder in staging.
 file(REMOVE_RECURSE "${_dist_dir}/Licences")
-file(COPY "${_build_dir}/Release/MediaMuster.exe" DESTINATION "${_dist_dir}")
+file(COPY "${_build_dir}/Release/MediaMuster.exe" "${_build_dir}/Release/WinSparkle.dll" DESTINATION "${_dist_dir}")
 execute_process(
     COMMAND "${CMAKE_COMMAND}" -E cat "${CMAKE_CURRENT_SOURCE_DIR}/ReadMe.txt"
         "${CMAKE_CURRENT_SOURCE_DIR}/res/third-party-notices.txt"
+        "${_build_dir}/WinSparkle-COPYING.txt" "${_build_dir}/WinSparkle-COPYING.expat.txt"
     OUTPUT_FILE "${_dist_dir}/ReadMe.txt"
     COMMAND_ERROR_IS_FATAL ANY)
 

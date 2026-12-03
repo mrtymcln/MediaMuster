@@ -35,6 +35,10 @@ public:
 	~FileOperationController() override;
 	Activity activity() const { return m_activity; }
 	bool isIdle() const { return m_activity == Activity::Idle; }
+	bool canRestartForUpdate() const
+	{
+		return isIdle() && !m_operationManager->isRunning() && !m_operationGateActive && !m_historyLoading;
+	}
 	void setActivity(Activity activity);
 	OperationManager *manager() const { return m_operationManager; }
 	QAction *recoveryAction() const { return m_recoveryAction; }
@@ -53,7 +57,7 @@ public:
 	bool resolveBeforeRebalance();
 	void endRebalanceDialog();
 
-// MARK: - Operation notifications
+	// MARK: - Operation notifications
 
 signals:
 	void activityChanged(FileOperationController::Activity activity);
@@ -63,7 +67,7 @@ signals:
 	void originalsRestored(const QSet<QString> &paths);
 	void mediaMusterTrashUsed(const QString &folder, int fileCount);
 
-// MARK: - Recovery and UI helpers
+	// MARK: - Recovery and UI helpers
 
 private:
 	enum class RecoveryOutcome

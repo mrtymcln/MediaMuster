@@ -109,6 +109,20 @@ jobs:
         if: runner.os == 'Windows'
         run: cmake -P .github/cmake/package-windows.cmake
 
+      - name: Generate update feeds from the stapled DMG
+        if: runner.os == 'macOS' && github.ref_type == 'tag'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: cmake --build build --target update_feeds
+
+      - name: Upload update feeds for manual publishing
+        if: runner.os == 'macOS' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: MediaMuster-${{ env.APP_VERSION }}-Update-Feeds
+          path: build/update-feeds/${{ env.APP_VERSION }}/*.xml
+          if-no-files-found: error
+
       - name: Upload macOS artefact
         if: runner.os == 'macOS' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7

@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.31)
 
 set(MEDIAMUSTER_QT_VERSION "6.5.3")
+set(MEDIAMUSTER_UPDATE_BASE_URL "https://cdn.martymclean.com")
 
 if(APPLE)
     if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET)
@@ -21,6 +22,12 @@ if(APPLE)
 endif()
 
 project(MediaMuster VERSION 1.0.0 LANGUAGES CXX)
+# Shipped v1 apps use the original, unnumbered feed URLs.
+if(PROJECT_VERSION_MAJOR EQUAL 1)
+    set(MEDIAMUSTER_APPCAST_PREFIX "MediaMuster-appcast")
+else()
+    set(MEDIAMUSTER_APPCAST_PREFIX "MediaMuster${PROJECT_VERSION_MAJOR}-appcast")
+endif()
 if(DEFINED ENV{APP_VERSION} AND NOT "$ENV{APP_VERSION}" STREQUAL "${PROJECT_VERSION}")
     message(FATAL_ERROR "APP_VERSION $ENV{APP_VERSION} does not match project version ${PROJECT_VERSION}")
 endif()
@@ -171,6 +178,7 @@ elseif(WIN32)
 endif()
 
 target_sources(MediaMuster PRIVATE src/main.cpp src/resources.qrc ${_app_sources})
+include(cmake/updater.cmake)
 target_include_directories(MediaMuster PRIVATE
     src
     ${CMAKE_CURRENT_BINARY_DIR}

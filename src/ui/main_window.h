@@ -50,6 +50,11 @@ public:
 
 	explicit MainWindow(QWidget *parent = nullptr, StartupMode startup = StartupMode::Normal);
 	~MainWindow();
+	bool canRestartForUpdate() const;
+	QAction &checkForUpdatesAction() const { return *m_checkForUpdatesAction; }
+#ifdef Q_OS_WIN
+	QAction &automaticUpdateChecksAction() const { return *m_automaticUpdateChecksAction; }
+#endif
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
@@ -226,6 +231,10 @@ private:
 
 	// Shared commands keep menu and button availability in sync.
 	class QAction *m_addFolderAction = nullptr;
+	QAction *m_checkForUpdatesAction = nullptr;
+#ifdef Q_OS_WIN
+	QAction *m_automaticUpdateChecksAction = nullptr;
+#endif
 	class QAction *m_refreshVolumesAction = nullptr;
 	class QAction *m_scanSelectedAction = nullptr;
 	class QAction *m_scanAllAction = nullptr;
@@ -237,6 +246,7 @@ private:
 	class QAction *m_selectRelativesAction = nullptr;
 	class QAction *m_selectInverseAction = nullptr;
 	bool m_exportInProgress = false;
+	bool m_startupRecoveryPending = false;
 	/// File jobs update rows immediately and refresh inventory summaries at finish.
 	bool m_operationSummariesDirty = false;
 	bool m_selectionHasMasterMob = false;

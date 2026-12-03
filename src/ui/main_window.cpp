@@ -200,6 +200,7 @@ MainWindow::MainWindow(QWidget *parent, StartupMode startup)
 	qApp->installEventFilter(this);
 	if (startup == StartupMode::UiOnly)
 		return;
+	m_startupRecoveryPending = true;
 
 	QString platform;
 #ifdef Q_OS_MAC
@@ -223,6 +224,7 @@ MainWindow::MainWindow(QWidget *parent, StartupMode startup)
 					   {
 						   collectCrashReports();
 						   m_operations->runStartupRecovery();
+						   m_startupRecoveryPending = false;
 					   });
 }
 
@@ -235,6 +237,11 @@ MainWindow::~MainWindow()
 }
 
 // MARK: - Window lifecycle
+
+bool MainWindow::canRestartForUpdate() const
+{
+	return !m_startupRecoveryPending && !m_scanner->isActive() && m_operations->canRestartForUpdate() && !m_exportInProgress && !QApplication::activeModalWidget() && !(m_binFilterDialog && (m_binFilterDialog->isVisible() || m_binFilterDialog->hasLoadingBins()));
+}
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 {
@@ -699,6 +706,14 @@ void MainWindow::buildHelpMenu()
 	auto *helpMenu = menuBar()->addMenu(tr("&Help"));
 	auto *aboutAction = helpMenu->addAction(tr("About MediaMuster"));
 	connect(aboutAction, &QAction::triggered, this, &MainWindow::onAbout);
+
+	m_checkForUpdatesAction = new QAction(tr("Check for Updates…"), helpMenu);
+	m_checkForUpdatesAction->setMenuRole(QAction::ApplicationSpecificRole);
+	helpMenu->addAction(m_checkForUpdatesAction);
+#ifdef Q_OS_WIN
+	m_automaticUpdateChecksAction = helpMenu->addAction(tr("Automatically Check for Updates"));
+	m_automaticUpdateChecksAction->setCheckable(true);
+#endif
 
 	helpMenu->addSeparator();
 
