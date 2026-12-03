@@ -34,8 +34,6 @@
 	if (window->canRestartForUpdate())
 		return NO;
 
-	// Modal dialogs and recovery can finish without changing the activity enum.
-	// Poll only while Sparkle has an installation waiting for the window.
 	QTimer::connect(&restartTimer, &QTimer::timeout, &restartTimer, [self, installHandler] {
 		if (self->window->canRestartForUpdate())
 		{

@@ -4,8 +4,6 @@
 #include <memory>
 
 class MainWindow;
-
-// Construct after showing the main window, which owns the update actions.
 class AppUpdater
 {
 public:
