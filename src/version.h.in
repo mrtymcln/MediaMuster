@@ -2,3 +2,6 @@
 
 #define APP_NAME "@PROJECT_NAME@"
 #define APP_VERSION "@PROJECT_VERSION@"
+// clang-format off
+#define APP_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+// clang-format on

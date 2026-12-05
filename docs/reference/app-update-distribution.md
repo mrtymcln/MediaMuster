@@ -36,6 +36,6 @@ CMake selects the Mac and Windows feed filenames from the app's major version. V
 
 - [x] GitHub Actions signed a sample file with `SPARKLE_PRIVATE`. MediaMuster’s `SPARKLE_PUBLIC` verified the original and rejected a copy with one extra byte.
 - [x] Windows portable update rehearsal. MediaMuster 1.0.0 offered 1.0.1. **Get update** opened the test download page in Edge. **Download for Windows** delivered `MediaMuster-1.0.1-Win.zip`, and the executable inside reported version 1.0.1.
-- [ ] On Windows, restart MediaMuster and verify it remembers the user's automatic-check preference.
-- [ ] On macOS Big Sur, update between two signed builds and verify an active file job finishes before the app restarts. [Sparkle testing](https://sparkle-project.org/documentation/)
-- [ ] Check how Mac and Windows handle an unavailable update feed.
+- [x] Confirmed on Windows that MediaMuster remembers the automatic-update check preference after restart.
+- [x] Confirmed on macOS Big Sur that an active file job finishes before the app restarts to install a signed update. [Sparkle testing](https://sparkle-project.org/documentation/)
+- [x] Checked how Mac and Windows handle an unavailable update feed.

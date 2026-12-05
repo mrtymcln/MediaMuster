@@ -52,6 +52,7 @@ public:
 	~MainWindow();
 	bool canRestartForUpdate() const;
 	QAction &checkForUpdatesAction() const { return *m_checkForUpdatesAction; }
+	QAction &deactivateLicenceAction() const { return *m_deactivateLicenceAction; }
 #ifdef Q_OS_WIN
 	QAction &automaticUpdateChecksAction() const { return *m_automaticUpdateChecksAction; }
 #endif
@@ -232,6 +233,7 @@ private:
 	// Shared commands keep menu and button availability in sync.
 	class QAction *m_addFolderAction = nullptr;
 	QAction *m_checkForUpdatesAction = nullptr;
+	QAction *m_deactivateLicenceAction = nullptr;
 #ifdef Q_OS_WIN
 	QAction *m_automaticUpdateChecksAction = nullptr;
 #endif

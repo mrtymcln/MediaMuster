@@ -714,6 +714,11 @@ void MainWindow::buildHelpMenu()
 	m_automaticUpdateChecksAction = helpMenu->addAction(tr("Automatically Check for Updates"));
 	m_automaticUpdateChecksAction->setCheckable(true);
 #endif
+	m_deactivateLicenceAction = new QAction(tr("Deactivate licence"), helpMenu);
+#ifdef Q_OS_MACOS
+	m_deactivateLicenceAction->setMenuRole(QAction::ApplicationSpecificRole);
+#endif
+	helpMenu->addAction(m_deactivateLicenceAction);
 
 	helpMenu->addSeparator();
 

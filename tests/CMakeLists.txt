@@ -162,6 +162,23 @@ mediamuster_link_native_operations(tst_file_operations)
 
 # UI and export
 
+add_executable(MediaMusterActivationPreview EXCLUDE_FROM_ALL WIN32 MACOSX_BUNDLE
+    previews/activation_preview.cpp
+    ${_app_source_dir}/ui/dialogs/activation_dialog.cpp
+    ${_app_source_dir}/resources.qrc
+)
+target_include_directories(MediaMusterActivationPreview PRIVATE ${_app_source_dir})
+target_link_libraries(MediaMusterActivationPreview PRIVATE Qt6::Widgets)
+set_target_properties(MediaMusterActivationPreview PROPERTIES
+    MACOSX_BUNDLE_GUI_IDENTIFIER "com.McLean.MediaMuster.ActivationPreview"
+)
+
+mediamuster_add_test(tst_licence_activation ui
+    ${_app_source_dir}/ui/dialogs/activation_dialog.cpp
+    ${_app_source_dir}/ui/licence_startup.cpp)
+target_link_libraries(tst_licence_activation PRIVATE mediamuster_licensing Qt6::Widgets)
+set_tests_properties(tst_licence_activation PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 mediamuster_add_test(tst_media_csv ui
     ${CMAKE_SOURCE_DIR}/src/media/media_csv.cpp
     ${_timing_sources}

@@ -62,7 +62,7 @@ endif()
 option(MEDIAMUSTER_BUILD_TESTS "Build the MediaMuster test suite" ON)
 option(MEDIAMUSTER_BUILD_STRESS_TESTS "Include resource-intensive tests in the MediaMuster test suite" OFF)
 
-set(qt_components Widgets Core Gui Concurrent)
+set(qt_components Widgets Core Gui Concurrent Network)
 if(MEDIAMUSTER_BUILD_TESTS)
     list(APPEND qt_components Test)
 endif()
@@ -177,7 +177,16 @@ elseif(WIN32)
     add_executable(MediaMuster WIN32 "${CMAKE_CURRENT_BINARY_DIR}/mediamuster-win.rc")
 endif()
 
-target_sources(MediaMuster PRIVATE src/main.cpp src/resources.qrc ${_app_sources})
+add_library(mediamuster_licensing STATIC src/licensing/licence_store.cpp src/licensing/licence_manager.cpp)
+target_include_directories(mediamuster_licensing PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(mediamuster_licensing PUBLIC Qt6::Network)
+if(APPLE)
+    target_link_libraries(mediamuster_licensing PRIVATE "-framework Security")
+elseif(WIN32)
+    target_link_libraries(mediamuster_licensing PRIVATE crypt32 advapi32 shell32 ole32 uuid)
+endif()
+
+target_sources(MediaMuster PRIVATE src/main.cpp src/resources.qrc src/ui/dialogs/activation_dialog.cpp src/ui/licence_startup.cpp ${_app_sources})
 include(cmake/updater.cmake)
 target_include_directories(MediaMuster PRIVATE
     src
@@ -185,6 +194,7 @@ target_include_directories(MediaMuster PRIVATE
 )
 
 target_link_libraries(MediaMuster PRIVATE
+    mediamuster_licensing
     Qt6::Widgets
     Qt6::Core
     Qt6::Gui
